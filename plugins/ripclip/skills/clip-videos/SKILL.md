@@ -14,4 +14,4 @@ description: "Turns long videos into short vertical clips with RipClip. Use when
    - An exact stretch ("1:02:10 to 1:03:00"): `clip_range` with `start_seconds` and `end_seconds`.
 4. Call `job_status` (it waits up to 20 seconds per call), then `list_clips`. `explain_clips` says why each clip was picked and which to post first; its score ranks clips against each other and is not a view forecast. `show_clips` plays them in the chat; `get_download_link` gives the file and the editor link. `list_library` lists every rendered file saved in the account and `search` finds one by words in its title.
 
-Limits to state plainly: YouTube links are not supported (the user uploads the file in RipClip); a stream that is still live cannot be clipped until it ends.
+Limits to state plainly: a YouTube link must be one video, not a channel page; a stream that is still live cannot be clipped until it ends.

@@ -1,15 +1,11 @@
 # RipClip
 
-The `ripclip` MCP server connects to the user's RipClip account (https://ripclip.org). The first call opens RipClip's
-sign-in in the browser, where the user picks the permissions and a monthly Horizon Unit (HU) limit.
+The `ripclip` MCP server connects to the user's RipClip account: it clips long videos (Twitch and Kick streams, VODs, podcasts, video links) into captioned vertical shorts, edits the clips, saves post drafts for TikTok, YouTube Shorts, Instagram Reels and more, and reports how the posts do. The first RipClip call opens a browser to sign in; `/mcp auth ripclip` signs in again.
 
-- Clip: `import_video` takes a Kick or Twitch VOD or clip link, an Apple Podcasts episode, a Drive, Dropbox or OneDrive
-  share link, or a direct video file link (not YouTube links, not a stream that is still live). Run `estimate_hu`, show
-  the user the cost, and call `find_clips` only after they approve it.
-- Edit: `edit_clip`, `style_clip`, `translate_captions` and the other edit tools render a new version each time;
-  `undo_edit` goes back. `get_download_link` and the editor link hand the clip to the user.
-- Post: `draft_post` and `plan_posts` save drafts only. RipClip never publishes from here; the user schedules drafts in
-  RipClip.
-- Track: `get_post_stats`, `whats_taking_off`, `weekly_report` and `best_time_to_post` read the user's own posts.
+- Ask whether the user owns the video or has permission before setting `rights` on `import_video`.
+- Quote the cost with `estimate_hu` and wait for a clear yes before `find_clips`, `find_moments` or `clip_range`; pass the approved number as `max_hu`.
+- RipClip saves drafts only. Never say a post is live or scheduled: say it is a draft and give the `review_url`.
+- Edits and new clips are rendered as jobs: poll `job_status`, then show the result with `preview_frame` or `show_clips` and give the `editor_url`.
+- A live stream can be clipped only after it ends.
 
-Only use videos the user owns or has permission to use.
+The skills in this extension (clip-videos, edit-clips, looks-and-templates, post-clips, track-posts) say which tool fits which request. The `/ripclip:` commands run whole journeys, for example `/ripclip:clip-my-stream`.
