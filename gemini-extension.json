@@ -1,6 +1,6 @@
 {
   "name": "ripclip",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Clip long videos (Twitch and Kick streams, VODs, podcasts) into captioned vertical shorts, edit them, plan posts for TikTok, YouTube Shorts and Reels, and track views, from the chat.",
   "mcpServers": {
     "ripclip": {
