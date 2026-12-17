@@ -1,6 +1,6 @@
 # RipClip for Claude
 
-RipClip turns long videos (Twitch and Kick streams, VODs, podcasts, video links) into captioned vertical clips, edits them, saves post drafts for TikTok, YouTube Shorts, Instagram Reels, Facebook, Threads and Bluesky, and tracks how the posts do. This plugin connects Claude to a RipClip account so all of that works from the chat.
+RipClip turns long videos (Kick and Twitch streams, YouTube, TikTok and X videos, podcasts, video links) into captioned vertical clips, edits them, saves post drafts for TikTok, YouTube Shorts, Instagram Reels, Facebook, Threads and Bluesky, and tracks how the posts do. This plugin connects Claude to a RipClip account so all of that works from the chat.
 
 ## What is inside
 
@@ -43,7 +43,7 @@ The first RipClip tool call opens RipClip's sign-in in your browser.
 
 ## Data handling
 
-The plugin talks to one place: RipClip's server at `https://ripclip.org/mcp/`, over a sign-in you approve (OAuth). It sends what you ask Claude to do there: video links to import, clip edits, captions and post drafts. It contains no hooks, no programs and no other network destinations. RipClip saves drafts only and never publishes a post by itself. Work that uses Horizon Units is quoted first and runs only after you approve it.
+The plugin talks to one place: RipClip's server at `https://ripclip.org/mcp/`, over a sign-in you approve (OAuth). It sends what you ask Claude to do there: video links to import, clip edits, captions and post drafts. It contains no hooks, no programs and no other network destinations. RipClip saves drafts and never posts on its own: it schedules a post only if you allowed that when connecting and confirmed that exact post in the chat. Work that uses Horizon Units is quoted first and runs only after you approve it.
 
 - Documentation: https://ripclip.org/ai-assistants
 - Privacy: https://ripclip.org/privacy
