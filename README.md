@@ -1,5 +1,7 @@
 # RipClip for Claude
 
+[![RipClip MCP connector](https://glama.ai/mcp/connectors/org.ripclip/ripclip/badges/score.svg)](https://glama.ai/mcp/connectors/org.ripclip/ripclip)
+
 RipClip turns long videos (Kick and Twitch streams, YouTube, TikTok and X videos, podcasts, video links) into captioned vertical clips, edits them, saves post drafts for TikTok, YouTube Shorts, Instagram Reels, Facebook, Threads and Bluesky, and tracks how the posts do. This plugin connects Claude to a RipClip account so all of that works from the chat.
 
 ## What is inside
